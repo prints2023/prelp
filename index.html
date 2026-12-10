@@ -41,6 +41,21 @@ body {
   text-align: center;
 }
 
+.video-container {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  background: var(--sc-surface);
+}
+
+video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -52,7 +67,7 @@ body {
   border-radius: 99px;
   font-size: 12px;
   font-weight: 700;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -66,7 +81,7 @@ body {
 }
 
 h1 {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 800;
   margin-bottom: 12px;
   line-height: 1.2;
@@ -74,8 +89,8 @@ h1 {
 
 p {
   color: var(--sc-ink-soft);
-  font-size: 15px;
-  margin-bottom: 32px;
+  font-size: 14px;
+  margin-bottom: 24px;
   line-height: 1.5;
 }
 
@@ -130,7 +145,7 @@ p {
 }
 
 footer {
-  margin-top: 40px;
+  margin-top: 32px;
   color: var(--sc-ink-soft);
   font-size: 12px;
 }
@@ -139,6 +154,13 @@ footer {
 <body>
 
 <div class="container">
+  <div class="video-container">
+    <video autoplay loop muted playsinline poster="shot_top.png">
+      <source src="gta6_small.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
   <div class="badge"><span class="live-dot"></span> Premium Private Feed</div>
   <h1>Uncensored Hot Content</h1>
   <p>Exclusive access for adults only. Select a category below to continue:</p>
