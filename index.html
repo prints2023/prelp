@@ -33,6 +33,24 @@ body {
   min-height: 100vh;
 }
 
+.lang-selector {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(20, 10, 28, 0.85);
+  border: 1px solid var(--border);
+  color: var(--sc-ink);
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+  z-index: 100;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.lang-selector:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
 .container {
   width: 100%;
   max-width: 480px;
@@ -155,52 +173,103 @@ footer {
 
 <div class="container">
   <div class="video-container">
-    <video autoplay loop muted playsinline poster="shot_top.png">
+    <video controls autoplay loop muted playsinline poster="shot_top.png">
       <source src="gta6_small.mp4" type="video/mp4">
       Your browser does not support the video tag.
     </video>
   </div>
 
-  <div class="badge"><span class="live-dot"></span> Premium Private Feed</div>
-  <h1>Uncensored Hot Content</h1>
-  <p>Exclusive access for adults only. Select a category below to continue:</p>
+  <div class="badge"><span class="live-dot"></span> <span data-t="badge">Premium Private Feed</span></div>
+  <h1 data-t="h1">Uncensored Hot Content</h1>
+  <p data-t="desc">Exclusive access for adults only. Select a category below to continue:</p>
 
   <div class="links-list">
     <a href="https://asiafilm.org/4/9700af07c6a58e6c22fb91f1ede25bec" target="_blank" rel="noopener" class="link-card">
       <div class="link-info">
-        <h3 class="link-title">Private Archives</h3>
-        <p class="link-sub">Exclusive uncensored leaks</p>
+        <h3 class="link-title" data-t="i1t">Private Archives</h3>
+        <p class="link-sub" data-t="i1s">Exclusive uncensored leaks</p>
       </div>
-      <div class="link-btn">Watch Now</div>
+      <div class="link-btn" data-t="btn1">Watch Now</div>
     </a>
 
     <a href="https://auctionr.org/4/e2f8e23e5c5a279d8fcc1aa3022946bc" target="_blank" rel="noopener" class="link-card">
       <div class="link-info">
-        <h3 class="link-title">Local Dating</h3>
-        <p class="link-sub">Meet girls nearby tonight</p>
+        <h3 class="link-title" data-t="i2t">Local Dating</h3>
+        <p class="link-sub" data-t="i2s">Meet girls nearby tonight</p>
       </div>
-      <div class="link-btn">Find Girls</div>
+      <div class="link-btn" data-t="btn2">Find Girls</div>
     </a>
 
     <a href="https://auctionr.org/4/e6693219226552935464c755cab01d20" target="_blank" rel="noopener" class="link-card">
       <div class="link-info">
-        <h3 class="link-title">Live Webcams</h3>
-        <p class="link-sub">Individual 1-on-1 shows</p>
+        <h3 class="link-title" data-t="i3t">Live Webcams</h3>
+        <p class="link-sub" data-t="i3s">Individual 1-on-1 shows</p>
       </div>
-      <div class="link-btn">Connect</div>
+      <div class="link-btn" data-t="btn3">Connect</div>
     </a>
 
     <a href="https://auctionr.org/4/1fbe89214e9ef1376a59d1890eece329" target="_blank" rel="noopener" class="link-card">
       <div class="link-info">
-        <h3 class="link-title">VIP Premium</h3>
-        <p class="link-sub">Full access to all albums</p>
+        <h3 class="link-title" data-t="i4t">VIP Premium</h3>
+        <p class="link-sub" data-t="i4s">Full access to all albums</p>
       </div>
-      <div class="link-btn">Get Access</div>
+      <div class="link-btn" data-t="btn4">Get Access</div>
     </a>
   </div>
 
-  <footer>Strictly 18+ &middot; For adults only &middot; Discreet &amp; private</footer>
+  <footer data-t="footer">Strictly 18+ &middot; For adults only &middot; Discreet &amp; private</footer>
 </div>
+
+<select class="lang-selector" aria-label="Select language" onchange="setLang(this.value)">
+  <option value="en" selected>🇬🇧 English</option>
+  <option value="ru">🇷🇺 Русский</option>
+  <option value="es">🇪🇸 Español</option>
+</select>
+
+<script>
+const dict = {
+  en: {
+    badge: "Premium Private Feed",
+    h1: "Uncensored Hot Content",
+    desc: "Exclusive access for adults only. Select a category below to continue:",
+    i1t: "Private Archives", i1s: "Exclusive uncensored leaks",
+    i2t: "Local Dating", i2s: "Meet girls nearby tonight",
+    i3t: "Live Webcams", i3s: "Individual 1-on-1 shows",
+    i4t: "VIP Premium", i4s: "Full access to all albums",
+    btn1: "Watch Now", btn2: "Find Girls", btn3: "Connect", btn4: "Get Access",
+    footer: "Strictly 18+ · For adults only · Discreet & private"
+  },
+  ru: {
+    badge: "Приватная лента 18+",
+    h1: "Горячий контент без цензуры",
+    desc: "Доступ открыт только для взрослых. Выбери категорию ниже:",
+    i1t: "Приватные архивы", i1s: "Эксклюзивные сливы без цензуры",
+    i2t: "Знакомства рядом", i2s: "Девушки готовы к встрече сегодня",
+    i3t: "Вебкам трансляции", i3s: "Индивидуальные приватные шоу",
+    i4t: "VIP Premium", i4s: "Вход во все закрытые альбомы",
+    btn1: "Смотреть", btn2: "Найти", btn3: "Подключиться", btn4: "Войти",
+    footer: "Строго 18+ · Только для взрослых · Конфиденциально и приватно"
+  },
+  es: {
+    badge: "Canal Privado Premium",
+    h1: "Contenido Caliente Sin Censura",
+    desc: "Acceso exclusivo solo para adultos. Selecciona una categoría abajo:",
+    i1t: "Archivos Privados", i1s: "Filtraciones exclusivas sin censura",
+    i2t: "Citas Locales", i2s: "Chicas cercanas listas esta noche",
+    i3t: "Cámaras en Vivo", i3s: "Shows individuales 1 a 1",
+    i4t: "VIP Premium", i4s: "Acceso completo a todos los álbumes",
+    btn1: "Ver Ahora", btn2: "Buscar", btn3: "Conectar", btn4: "Acceder",
+    footer: "Estrictamente +18 · Solo para adultos · Discreto y privado"
+  }
+};
+function setLang(lang) {
+  const t = dict[lang] || dict.en;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const key = el.dataset.t;
+    if (t[key]) el.textContent = t[key];
+  });
+}
+</script>
 
 </body>
 </html>
