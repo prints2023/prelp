@@ -10,8 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="scrollcraft.css">
-<noscript><style>[data-sc-in],[data-sc-stagger]>*{opacity:1;transform:none}</style></noscript>
 <style>
 :root {
   --sc-canvas:     #050208;
@@ -19,37 +17,29 @@
   --sc-ink:        #ffffff;
   --sc-ink-soft:   #a692b3;
   --sc-accent:     #ff2a74;
-  --sc-accent-ink: #050208;
-  --sc-font-display: "Inter", system-ui, sans-serif;
-  --sc-font-text:    "Inter", system-ui, sans-serif;
-  --sc-t-2xl:  clamp(1.4rem, 1.1rem + 0.9vw, 1.9rem);
-  --sc-t-3xl:  clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-  --sc-t-4xl:  clamp(1.9rem, 1.3rem + 2.2vw, 3.2rem);
   --accent-grad: linear-gradient(135deg, #d8004f, #9b00d4);
   --border: rgba(255, 255, 255, 0.12);
-  --glass: blur(16px) saturate(180%);
 }
 
-.lang-selector {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: rgba(20, 10, 28, 0.75);
-  backdrop-filter: var(--glass);
-  -webkit-backdrop-filter: var(--glass);
-  border: 1px solid var(--border);
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--sc-canvas);
   color: var(--sc-ink);
-  padding: 12px 16px;
-  border-radius: 14px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  min-height: 44px;
-  z-index: 100;
-  transition: all 0.3s ease;
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
-.lang-selector:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
-.lang-selector:hover { border-color: var(--sc-accent); }
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
 
 .badge {
   display: inline-flex;
@@ -62,7 +52,7 @@
   border-radius: 99px;
   font-size: 12px;
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -73,231 +63,122 @@
   background: var(--sc-accent);
   border-radius: 50%;
   box-shadow: 0 0 12px var(--sc-accent);
-  animation: pulse 2s infinite;
 }
 
-@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
-@keyframes pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 42, 116, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 42, 116, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 42, 116, 0); }
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.2;
 }
 
-.links-list { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+p {
+  color: var(--sc-ink-soft);
+  font-size: 15px;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .link-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   background: var(--sc-surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 20px 24px;
+  border-radius: 16px;
+  padding: 16px 20px;
   text-decoration: none;
   color: var(--sc-ink);
-  transition: all 0.24s ease;
-  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
 }
-.link-card:hover { border-color: var(--sc-accent); transform: translateY(-2px); }
-.link-info { text-align: left; }
-.link-title { font-size: 17px; font-weight: 700; margin-bottom: 3px; }
-.link-sub { font-size: 13px; color: var(--sc-ink-soft); }
+
+.link-card:hover {
+  border-color: var(--sc-accent);
+  transform: translateY(-2px);
+}
+
+.link-info {
+  text-align: left;
+}
+
+.link-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+.link-sub {
+  font-size: 13px;
+  color: var(--sc-ink-soft);
+  margin: 0;
+}
+
 .link-btn {
   background: var(--accent-grad);
   color: #ffffff;
   font-weight: 700;
   font-size: 14px;
-  padding: 12px 22px;
-  border-radius: 14px;
-  transition: all 0.3s ease;
+  padding: 10px 18px;
+  border-radius: 10px;
   white-space: nowrap;
 }
 
-.cta-primary {
-  display: inline-block;
-  background: var(--accent-grad);
-  color: #fff;
-  font-weight: 800;
-  font-size: 18px;
-  padding: 18px 40px;
-  border-radius: 20px;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  margin-top: 24px;
-}
-.cta-primary:hover { transform: translateY(-3px); }
-
-video[data-sc-scrub] { width: 100%; height: 100%; object-fit: cover; background: #140a1c; }
-
-@media (max-width: 860px) {
-  .link-card { padding: 16px 18px; }
-  .link-title { font-size: 15px; }
-  .link-sub { font-size: 12px; }
-  .link-btn { padding: 10px 16px; font-size: 13px; }
-  .cta-primary { padding: 16px 32px; font-size: 16px; }
+footer {
+  margin-top: 40px;
+  color: var(--sc-ink-soft);
+  font-size: 12px;
 }
 </style>
 </head>
 <body>
 
-<select id="langSelect" class="lang-selector" aria-label="Select language" onchange="translatePage(this.value)">
-  <option value="en" selected>🇬🇧 English</option>
-  <option value="ru">🇷🇺 Русский</option>
-  <option value="es">🇪🇸 Español</option>
-</select>
+<div class="container">
+  <div class="badge"><span class="live-dot"></span> Premium Private Feed</div>
+  <h1>Uncensored Hot Content</h1>
+  <p>Exclusive access for adults only. Select a category below to continue:</p>
 
-<span data-sc-progress></span>
-<div class="sc-grain" aria-hidden="true"></div>
-
-<main id="top">
-  <section data-sc-act="scrub" data-sc-span="2.4" data-sc-dwell="0.35" data-sc-drift="#050208">
-    <div data-sc-stage>
-      <video id="mainVideo" data-sc-scrub data-sc-src="gta6_preview.mp4" poster="shot_top.png" preload="metadata" muted playsinline></video>
-      <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
-      <div class="sc-copy sc-copy--lead" data-sc-cue="0 0.82 0">
-        <div class="badge"><span class="live-dot"></span> <span id="tBadge">Premium Private Feed</span></div>
-        <h1 class="sc-display sc-display--xl" data-sc-kinetic="lines" id="tH1" style="font-weight: 800;">Uncensored Hot Content</h1>
-        <p class="sc-body" id="tDesc" style="color: var(--sc-ink-soft); max-width: 480px;">Exclusive access for adults only. Join a private room or start the stream:</p>
+  <div class="links-list">
+    <a href="https://asiafilm.org/4/9700af07c6a58e6c22fb91f1ede25bec" target="_blank" rel="noopener" class="link-card">
+      <div class="link-info">
+        <h3 class="link-title">Private Archives</h3>
+        <p class="link-sub">Exclusive uncensored leaks</p>
       </div>
-    </div>
-  </section>
+      <div class="link-btn">Watch Now</div>
+    </a>
 
-  <section data-sc-act="pin" data-sc-span="2.8" data-sc-drift="#12081f">
-    <div data-sc-stage class="sc-stack" style="text-align: center; justify-content: center; align-items: center; padding: 2rem; width: 100%;">
-      <h2 class="sc-display sc-display--lg" data-sc-cue="0 0.35 0" id="tCue1" style="max-width: 600px;">100% Private & Uncensored Archives</h2>
-      <h2 class="sc-display sc-display--lg" data-sc-cue="0.30 0.65" id="tCue2" style="max-width: 600px;">Live 1-on-1 Interactive Shows</h2>
-      <h2 class="sc-display sc-display--lg" data-sc-cue="0.60 0.95" id="tCue3" style="max-width: 600px;">Local Girls Nearby Ready Tonight</h2>
-    </div>
-  </section>
-
-  <section class="sc-section" data-sc-act="flow" data-sc-drift="#0a0312" style="padding-top: 2rem; padding-bottom: 5rem;">
-    <div class="sc-wrap" style="max-width: 520px; margin: 0 auto; width: 100%;">
-      <div class="links-list" data-sc-in data-sc-stagger="70">
-        <a href="https://asiafilm.org/4/9700af07c6a58e6c22fb91f1ede25bec" target="_blank" rel="noopener" class="link-card" aria-label="Private Archives - Exclusive uncensored leaks (opens in new tab)">
-          <div class="link-info">
-            <h3 class="link-title" id="tItem1Title">Private Archives</h3>
-            <div class="link-sub" id="tItem1Sub">Exclusive uncensored leaks</div>
-          </div>
-          <div class="link-btn" id="tBtnWatch">Watch Now</div>
-        </a>
-        <a href="https://auctionr.org/4/e2f8e23e5c5a279d8fcc1aa3022946bc" target="_blank" rel="noopener" class="link-card" aria-label="Local Dating - Meet girls nearby tonight (opens in new tab)">
-          <div class="link-info">
-            <h3 class="link-title" id="tItem2Title">Local Dating</h3>
-            <div class="link-sub" id="tItem2Sub">Meet girls nearby tonight</div>
-          </div>
-          <div class="link-btn" id="tBtnGo">Find Girls</div>
-        </a>
-        <a href="https://auctionr.org/4/e6693219226552935464c755cab01d20" target="_blank" rel="noopener" class="link-card" aria-label="Live Webcams - Individual 1-on-1 shows (opens in new tab)">
-          <div class="link-info">
-            <h3 class="link-title" id="tItem3Title">Live Webcams</h3>
-            <div class="link-sub" id="tItem3Sub">Individual 1-on-1 shows</div>
-          </div>
-          <div class="link-btn" id="tBtnConnect">Connect</div>
-        </a>
-        <a href="https://auctionr.org/4/1fbe89214e9ef1376a59d1890eece329" target="_blank" rel="noopener" class="link-card" aria-label="VIP Premium - Full access to all albums (opens in new tab)">
-          <div class="link-info">
-            <h3 class="link-title" id="tItem4Title">VIP Premium</h3>
-            <div class="link-sub" id="tItem4Sub">Full access to all albums</div>
-          </div>
-          <div class="link-btn" id="tBtnEnter">Get Access</div>
-        </a>
+    <a href="https://auctionr.org/4/e2f8e23e5c5a279d8fcc1aa3022946bc" target="_blank" rel="noopener" class="link-card">
+      <div class="link-info">
+        <h3 class="link-title">Local Dating</h3>
+        <p class="link-sub">Meet girls nearby tonight</p>
       </div>
-    </div>
-  </section>
+      <div class="link-btn">Find Girls</div>
+    </a>
 
-  <section id="join" data-sc-act="pin" data-sc-span="1.2" data-sc-drift="#050208">
-    <div data-sc-stage class="close" data-sc-spotlight style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding: 2rem;">
-      <h2 class="sc-display sc-display--xl" data-sc-cue="0.06" data-sc-kinetic="lines" id="tCloseH2" style="max-width: 500px;">Ready to enter private rooms?</h2>
-      <a href="https://asiafilm.org/4/9700af07c6a58e6c22fb91f1ede25bec" target="_blank" rel="noopener" class="cta-primary" data-sc-magnet="0.26" data-sc-cue="0.06" data-sc-rise="0" id="tCloseBtn">Get Instant Access</a>
-      <footer style="margin-top: 3.5rem; color: var(--sc-ink-soft); font-size: 13px;" id="tFooter">Strictly 18+ &middot; For adults only &middot; Discreet &amp; private</footer>
-    </div>
-  </section>
-</main>
+    <a href="https://auctionr.org/4/e6693219226552935464c755cab01d20" target="_blank" rel="noopener" class="link-card">
+      <div class="link-info">
+        <h3 class="link-title">Live Webcams</h3>
+        <p class="link-sub">Individual 1-on-1 shows</p>
+      </div>
+      <div class="link-btn">Connect</div>
+    </a>
 
-<script src="scrollcraft.js" defer></script>
-<script>
-ScrollCraft.mount(document.body);
+    <a href="https://auctionr.org/4/1fbe89214e9ef1376a59d1890eece329" target="_blank" rel="noopener" class="link-card">
+      <div class="link-info">
+        <h3 class="link-title">VIP Premium</h3>
+        <p class="link-sub">Full access to all albums</p>
+      </div>
+      <div class="link-btn">Get Access</div>
+    </a>
+  </div>
 
-const dict = {
-  en: {
-    badge: "Premium Private Feed",
-    h1: "Uncensored Hot Content",
-    desc: "Exclusive access for adults only. Join a private room or start the stream:",
-    cue1: "100% Private & Uncensored Archives",
-    cue2: "Live 1-on-1 Interactive Shows",
-    cue3: "Local Girls Nearby Ready Tonight",
-    i1t: "Private Archives", i1s: "Exclusive uncensored leaks",
-    i2t: "Local Dating", i2s: "Meet girls nearby tonight",
-    i3t: "Live Webcams", i3s: "Individual 1-on-1 shows",
-    i4t: "VIP Premium", i4s: "Full access to all albums",
-    btn: "Watch Now", btn2: "Find Girls", btn3: "Connect", btn4: "Get Access",
-    closeH2: "Ready to enter private rooms?",
-    closeBtn: "Get Instant Access",
-    footer: "Strictly 18+ · For adults only · Discreet & private"
-  },
-  ru: {
-    badge: "Приватная лента 18+",
-    h1: "Горячий контент без цензуры",
-    desc: "Доступ открыт только для взрослых. Выбери комнату или начни просмотр:",
-    cue1: "100% Приватные архивы без цензуры",
-    cue2: "Индивидуальные онлайн-шоу 1-на-1",
-    cue3: "Девушки рядом, готовые к встрече",
-    i1t: "Приватные архивы", i1s: "Эксклюзивные сливы без цензуры",
-    i2t: "Знакомства рядом", i2s: "Девушки готовые к встрече сегодня",
-    i3t: "Вебкам трансляции", i3s: "Индивидуальные приватные шоу",
-    i4t: "VIP Premium Доступ", i4s: "Вход во все закрытые альбомы",
-    btn: "Смотреть", btn2: "Найти", btn3: "Подключиться", btn4: "Войти",
-    closeH2: "Готов войти в приватные комнаты?",
-    closeBtn: "Получить мгновенный доступ",
-    footer: "Строго 18+ · Только для взрослых · Конфиденциально и приватно"
-  },
-  es: {
-    badge: "Canal Privado Premium",
-    h1: "Contenido Caliente Sin Censura",
-    desc: "Acceso exclusivo solo para adultos. Únete a una sala privada o inicia la transmisión:",
-    cue1: "Archivos 100% Privados Sin Censura",
-    cue2: "Shows Interactivos 1 a 1 en Vivo",
-    cue3: "Chicas Locales Cercanas Listas Hoy",
-    i1t: "Archivos Privados", i1s: "Filtraciones exclusivas sin censura",
-    i2t: "Citas Locales", i2s: "Conoce chicas cercanas esta noche",
-    i3t: "Cámaras en Vivo", i3s: "Shows individuales 1 a 1",
-    i4t: "VIP Premium", i4s: "Acceso completo a todos los álbumes",
-    btn: "Ver Ahora", btn2: "Buscar Chicas", btn3: "Conectar", btn4: "Acceder",
-    closeH2: "¿Listo para entrar a las salas privadas?",
-    closeBtn: "Obtener Acceso Inmediato",
-    footer: "Estrictamente +18 · Solo para adultos · Discreto y privado"
-  }
-};
+  <footer>Strictly 18+ &middot; For adults only &middot; Discreet &amp; private</footer>
+</div>
 
-function translatePage(lang) {
-  const t = dict[lang] || dict.en;
-  document.getElementById("tBadge").innerText = t.badge;
-  document.getElementById("tH1").innerText = t.h1;
-  document.getElementById("tDesc").innerText = t.desc;
-  document.getElementById("tCue1").innerText = t.cue1;
-  document.getElementById("tCue2").innerText = t.cue2;
-  document.getElementById("tCue3").innerText = t.cue3;
-  document.getElementById("tItem1Title").innerText = t.i1t;
-  document.getElementById("tItem1Sub").innerText = t.i1s;
-  document.getElementById("tBtnWatch").innerText = t.btn;
-  document.getElementById("tItem2Title").innerText = t.i2t;
-  document.getElementById("tItem2Sub").innerText = t.i2s;
-  document.getElementById("tBtnGo").innerText = t.btn2;
-  document.getElementById("tItem3Title").innerText = t.i3t;
-  document.getElementById("tItem3Sub").innerText = t.i3s;
-  document.getElementById("tBtnConnect").innerText = t.btn3;
-  document.getElementById("tItem4Title").innerText = t.i4t;
-  document.getElementById("tItem4Sub").innerText = t.i4s;
-  document.getElementById("tBtnEnter").innerText = t.btn4;
-  document.getElementById("tCloseH2").innerText = t.closeH2;
-  document.getElementById("tCloseBtn").innerText = t.closeBtn;
-  document.getElementById("tFooter").innerText = t.footer;
-}
-
-(function() {
-  const selectElem = document.getElementById("langSelect");
-  selectElem.value = "en";
-  translatePage("en");
-})();
-</script>
 </body>
 </html>
