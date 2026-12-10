@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Premium Private Access | 18+</title>
+<!-- Google Fonts: Inter for that $10k look -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050208;
+  --card: rgba(20, 10, 28, 0.7);
+  --accent: #ff2a74;
+  --accent-grad: linear-gradient(135deg, #ff2a74, #bd00ff);
+  --text: #ffffff;
+  --muted: #a692b3;
+  --border: rgba(255, 255, 255, 0.1);
+  --glass: blur(12px) saturate(180%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(189, 0, 255, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(255, 42, 116, 0.15) 0%, transparent 40%);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* Premium Language Selector */
+.lang-selector {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--card);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+.lang-selector:hover { border-color: var(--accent); }
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  padding: 40px 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  margin-top: 60px;
+  position: relative;
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: rgba(255, 42, 116, 0.1);
+  border: 1px solid rgba(255, 42, 116, 0.2);
+  color: var(--accent);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 42, 116, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 42, 116, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 42, 116, 0); }
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to bottom, #fff, #a692b3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+p.desc {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* Premium Video Preview */
+.video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 32px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholder for missing media as per Christian's advice */
+.video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0f0a14;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 10px;
+}
+
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.link-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+
+.link-info { text-align: left; }
+
+.link-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.link-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.link-btn {
+  background: var(--accent-grad);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(255, 42, 116, 0.3);
+  transition: all 0.3s ease;
+}
+
+.link-card:hover .link-btn {
+  box-shadow: 0 12px 25px rgba(255, 42, 116, 0.5);
+  transform: translateY(-2px);
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 13px;
+  color: #6a5a75;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 480px) {
+  .container { padding: 32px 18px; border-radius: 0; margin-top: 40px; border: none; background: transparent; backdrop-filter: none; }
+  h1 { font-size: 28px; }
+  .link-btn { padding: 10px 16px; font-size: 13px; }
+}
+
+/* Accessibility: Keyboard Focus */
+.link-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<select id="langSelect" class="lang-selector" onchange="translatePage(this.value)">
+  <option value="en" selected>🇬🇧 English</option>
+  <option value="ru">🇷🇺 Русский</option>
+  <option value="es">🇪🇸 Español</option>
+</select>
+
+<div class="container">
+  <div class="badge"><span class="live-dot"></span> <span id="tBadge">Premium Private Feed</span></div>
+  <h1 id="tH1">Uncensored Hot Content</h1>
+  <p class="desc" id="tDesc">Exclusive access for adults only. Join a private room or start the stream:</p>
+
+  <div class="video-wrap">
+    <!-- Using the GTA video as the premium asset -->
+    <video id="mainVideo" src="gta6_preview.mp4" autoplay muted loop playsinline></video>
+    <div id="videoLoading" class="video-placeholder" style="display:none;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M12 7v5l3 3"/></svg>
+      AWAITING MEDIA UPLOAD...
+    </div>
+  </div>
+
+  <div class="links-list">
+    <a href="https://asiafilm.org/4/9700af07c6a58e6c22fb91f1ede25bec" target="_blank" class="link-card">
+      <div class="link-info">
+        <div class="link-title" id="tItem1Title">🔞 Private Archives</div>
+        <div class="link-sub" id="tItem1Sub">Exclusive uncensored leaks</div>
+      </div>
+      <div class="link-btn" id="tBtnWatch">Watch Now</div>
+    </a>
+
+    <a href="https://auctionr.org/4/e2f8e23e5c5a279d8fcc1aa3022946bc" target="_blank" class="link-card">
+      <div class="link-info">
+        <div class="link-title" id="tItem2Title">💬 Local Dating</div>
+        <div class="link-sub" id="tItem2Sub">Meet girls nearby tonight</div>
+      </div>
+      <div class="link-btn" id="tBtnGo">Find Girls</div>
+    </a>
+
+    <a href="https://auctionr.org/4/e6693219226552935464c755cab01d20" target="_blank" class="link-card">
+      <div class="link-info">
+        <div class="link-title" id="tItem3Title">📹 Live Webcams</div>
+        <div class="link-sub" id="tItem3Sub">Individual 1-on-1 shows</div>
+      </div>
+      <div class="link-btn" id="tBtnConnect">Connect</div>
+    </a>
+
+    <a href="https://auctionr.org/4/1fbe89214e9ef1376a59d1890eece329" target="_blank" class="link-card">
+      <div class="link-info">
+        <div class="link-title" id="tItem4Title">🔥 VIP Premium</div>
+        <div class="link-sub" id="tItem4Sub">Full access to all albums</div>
+      </div>
+      <div class="link-btn" id="tBtnEnter">Get Access</div>
+    </a>
+  </div>
+
+  <footer id="tFooter">Strictly 18+ &middot; For adults only &middot; Discreet &amp; private</footer>
+</div>
+
+<script>
+const dict = {
+  en: {
+    badge: "Premium Private Feed",
+    h1: "Uncensored Hot Content",
+    desc: "Exclusive access for adults only. Join a private room or start the stream:",
+    i1t: "🔞 Private Archives", i1s: "Exclusive uncensored leaks",
+    i2t: "💬 Local Dating", i2s: "Meet girls nearby tonight",
+    i3t: "📹 Live Webcams", i3s: "Individual 1-on-1 shows",
+    i4t: "🔥 VIP Premium", i4s: "Full access to all albums",
+    btn: "Watch Now", btn2: "Find Girls", btn3: "Connect", btn4: "Get Access",
+    footer: "Strictly 18+ · For adults only · Discreet & private"
+  },
+  ru: {
+    badge: "Приватная лента 18+",
+    h1: "Горячий контент без цензуры",
+    desc: "Доступ открыт только для взрослых. Выбери комнату или начни просмотр:",
+    i1t: "🔞 Приватные архивы", i1s: "Эксклюзивные сливы без цензуры",
+    i2t: "💬 Знакомства рядом", i2s: "Девушки готовые к встрече сегодня",
+    i3t: "📹 Вебкам трансляции", i3s: "Индивидуальные приватные шоу",
+    i4t: "🔥 VIP Premium Доступ", i4s: "Вход во все закрытые альбомы",
+    btn: "Смотреть", btn2: "Найти", btn3: "Подключиться", btn4: "Войти",
+    footer: "Строго 18+ · Только для взрослых · Конфиденциально и приватно"
+  }
+};
+
+function translatePage(lang) {
+  const t = dict[lang] || dict.en;
+  document.getElementById("tBadge").innerText = t.badge;
+  document.getElementById("tH1").innerText = t.h1;
+  document.getElementById("tDesc").innerText = t.desc;
+  document.getElementById("tItem1Title").innerText = t.i1t;
+  document.getElementById("tItem1Sub").innerText = t.i1s;
+  document.getElementById("tBtnWatch").innerText = t.btn;
+  document.getElementById("tItem2Title").innerText = t.i2t;
+  document.getElementById("tItem2Sub").innerText = t.i2s;
+  document.getElementById("tBtnGo").innerText = t.btn2;
+  document.getElementById("tItem3Title").innerText = t.i3t;
+  document.getElementById("tItem3Sub").innerText = t.i3s;
+  document.getElementById("tBtnConnect").innerText = t.btn3;
+  document.getElementById("tItem4Title").innerText = t.i4t;
+  document.getElementById("tItem4Sub").innerText = t.i4s;
+  document.getElementById("tBtnEnter").innerText = t.btn4;
+  document.getElementById("tFooter").innerText = t.footer;
+}
+
+// Video status check
+const v = document.getElementById('mainVideo');
+const p = document.getElementById('videoLoading');
+v.onerror = function() { v.style.display = 'none'; p.style.display = 'flex'; };
+
+(function() {
+  const browserLang = (navigator.language || 'en').substring(0, 2);
+  const selectElem = document.getElementById("langSelect");
+  if(dict[browserLang]) { selectElem.value = browserLang; translatePage(browserLang); }
+})();
+</script>
+
+</body>
+</html>
